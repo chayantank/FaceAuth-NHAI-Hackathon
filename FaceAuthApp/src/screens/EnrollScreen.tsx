@@ -383,7 +383,7 @@ export const EnrollScreen: React.FC<Props> = ({ navigation }) => {
               },
             ]}
           >
-            <Text style={styles.successIcon}>✅</Text>
+            <Text style={styles.successIcon}>{'\u2713'}</Text>
             <Text style={styles.successText}>Enrollment Complete</Text>
           </Animated.View>
         )}

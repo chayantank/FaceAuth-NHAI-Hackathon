@@ -168,14 +168,12 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
             title="Enrolled Users"
             value={enrolledCount}
             subtitle={enrolledCount === 0 ? 'No users yet' : `${enrolledCount} user${enrolledCount !== 1 ? 's' : ''} registered`}
-            icon="👤"
             color={COLORS.accent}
           />
           <MetricsCard
             title="Last Sync"
             value={lastSyncLabel === 'Never' ? 'Never' : lastSyncLabel}
             subtitle={lastSyncLabel === 'Never' ? 'No sync history' : 'Synced to cloud'}
-            icon="🔄"
             color={COLORS.amber}
           />
         </View>
@@ -184,14 +182,12 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
             title="Device Status"
             value={isOnline ? 'Online' : 'Offline'}
             subtitle={isOnline ? 'Connected to network' : 'No network'}
-            icon="📡"
             color={isOnline ? '#00E676' : '#FF5252'}
           />
           <MetricsCard
             title="Model Status"
             value="Ready"
             subtitle="All models loaded"
-            icon="🧠"
             color="#BB86FC"
           />
         </View>
@@ -211,7 +207,6 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
             onPress={handleEnroll}
             activeOpacity={0.8}
           >
-            <Text style={styles.actionIcon}>➕</Text>
             <View style={styles.actionTextContainer}>
               <Text style={styles.actionTitle}>Enroll New User</Text>
               <Text style={styles.actionDescription}>
@@ -226,7 +221,6 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
             onPress={handleAuthenticate}
             activeOpacity={0.8}
           >
-            <Text style={styles.actionIcon}>🔐</Text>
             <View style={styles.actionTextContainer}>
               <Text style={styles.actionTitle}>Authenticate</Text>
               <Text style={styles.actionDescription}>
@@ -246,7 +240,6 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
             onPress={() => navigation.navigate('Sync')}
             activeOpacity={0.7}
           >
-            <Text style={styles.footerLinkIcon}>☁️</Text>
             <Text style={styles.footerLinkText}>Sync Center</Text>
           </TouchableOpacity>
 
@@ -257,7 +250,6 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
             onPress={() => navigation.navigate('Settings')}
             activeOpacity={0.7}
           >
-            <Text style={styles.footerLinkIcon}>⚙️</Text>
             <Text style={styles.footerLinkText}>Settings</Text>
           </TouchableOpacity>
         </Animated.View>
@@ -322,10 +314,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 184, 0, 0.08)',
     borderColor: 'rgba(255, 184, 0, 0.25)',
   },
-  actionIcon: {
-    fontSize: 28,
-    marginRight: 14,
-  },
   actionTextContainer: {
     flex: 1,
   },
@@ -361,10 +349,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 8,
-  },
-  footerLinkIcon: {
-    fontSize: 18,
-    marginRight: 8,
   },
   footerLinkText: {
     fontSize: 15,

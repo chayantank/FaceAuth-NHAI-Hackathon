@@ -193,7 +193,7 @@ def main():
         # Find the model file
         matches = list(MODEL_DIR.glob(config["pattern"]))
         if not matches:
-            print(f"  ⚠️ No model found matching: {config['pattern']}")
+            print(f"  No model found matching: {config['pattern']}")
             continue
 
         model_path = matches[0]
@@ -216,7 +216,7 @@ def main():
 
             # Verify
             passed = verify_quantized_model(model_path, output_path, config["input_shape"])
-            status = "✅ PASSED" if passed else "⚠️ LOW SIMILARITY — consider FP16"
+            status = "PASSED" if passed else "LOW SIMILARITY, consider FP16"
 
             results.append({
                 "name": name,
@@ -228,8 +228,8 @@ def main():
             print(f"  Verification: {status}")
 
         except Exception as e:
-            print(f"  ❌ Quantization failed: {e}")
-            results.append({"name": name, "status": f"❌ FAILED: {e}"})
+            print(f"  Quantization failed: {e}")
+            results.append({"name": name, "status": f"FAILED: {e}"})
 
     # Final summary
     print("\n" + "=" * 60)

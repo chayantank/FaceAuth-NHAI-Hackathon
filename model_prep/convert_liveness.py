@@ -144,7 +144,7 @@ def convert_minifasnet_to_onnx(pth_path: Path, output_name: str, input_size=(80,
     result = session.run(None, {"input": test_input})
 
     size_mb = output_path.stat().st_size / 1024 / 1024
-    print(f"  ✅ Exported: {output_path.name} ({size_mb:.2f} MB)")
+    print(f"  Exported: {output_path.name} ({size_mb:.2f} MB)")
     print(f"  Output shape: {result[0].shape}")
 
     return output_path
@@ -178,7 +178,7 @@ def convert_generic_checkpoint(pth_path: Path, output_name: str, input_size=(80,
     )
 
     size_mb = output_path.stat().st_size / 1024 / 1024
-    print(f"  ✅ Exported: {output_path.name} ({size_mb:.2f} MB)")
+    print(f"  Exported: {output_path.name} ({size_mb:.2f} MB)")
     return output_path
 
 
@@ -208,10 +208,10 @@ def main():
     print("=" * 60)
     for path in converted:
         size_mb = path.stat().st_size / 1024 / 1024
-        print(f"  ✅ {path.name:<40} {size_mb:>8.2f} MB")
+        print(f"  {path.name:<40} {size_mb:>8.2f} MB")
 
     if not converted:
-        print("  ⚠️ No models were converted successfully.")
+        print("  No models were converted successfully.")
         print("  You may need to manually adjust the model architecture.")
 
 

@@ -3,9 +3,9 @@
 Download and prepare ONNX models for the FaceAuth offline recognition system.
 
 Models:
-  1. SCRFD-500MF (face detection + 5-point landmarks) — from InsightFace buffalo_sc
-  2. MobileFaceNet w600k_mbf (face recognition) — from InsightFace buffalo_sc
-  3. MiniFASNetV2 (passive liveness / anti-spoofing) — from Silent-Face-Anti-Spoofing
+  1. SCRFD-500MF (face detection + 5-point landmarks), from InsightFace buffalo_sc
+  2. MobileFaceNet w600k_mbf (face recognition), from InsightFace buffalo_sc
+  3. MiniFASNetV2 (passive liveness / anti-spoofing), from Silent-Face-Anti-Spoofing
 
 Usage:
   pip install insightface onnx onnxruntime
@@ -80,7 +80,7 @@ def download_insightface_models():
         print(f"  Copying: {onnx_file.name} ({onnx_file.stat().st_size / 1024 / 1024:.1f} MB) → {dest}")
         shutil.copy2(onnx_file, dest)
 
-    print("✅ InsightFace models ready!")
+    print("InsightFace models ready!")
     return True
 
 
@@ -114,7 +114,7 @@ def download_silent_face_models():
 
     print("\n  To convert MiniFASNet to ONNX, run:")
     print("    python convert_liveness.py")
-    print("\n✅ Silent-Face-Anti-Spoofing repo ready!")
+    print("\nSilent-Face-Anti-Spoofing repo ready!")
     return True
 
 
@@ -133,7 +133,7 @@ def print_summary():
         print(f"  {'─' * 45}")
         print(f"  {'TOTAL':<35} {total_size:>8.2f} MB")
         print(f"\n  Target: < 20 MB")
-        print(f"  Status: {'✅ UNDER BUDGET' if total_size < 20 else '⚠️ OVER BUDGET — consider quantization'}")
+        print(f"  Status: {'UNDER BUDGET' if total_size < 20 else 'OVER BUDGET, consider quantization'}")
     else:
         print("  No models found yet. Run download steps first.")
 

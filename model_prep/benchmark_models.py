@@ -161,8 +161,8 @@ def benchmark_full_pipeline(models: dict, num_iterations: int = 50):
     print(f"  {'─' * 55}")
     print(f"  {'TOTAL PIPELINE':<25} {np.mean(lats):>10.2f} {np.percentile(lats, 95):>10.2f} {np.percentile(lats, 99):>10.2f}")
     print(f"\n  Pipeline FPS: {1000.0 / np.mean(lats):.1f}")
-    print(f"  Meets <1000ms target: {'✅ YES' if np.percentile(lats, 95) < 1000 else '❌ NO'}")
-    print(f"  Meets <500ms target:  {'✅ YES' if np.percentile(lats, 95) < 500 else '❌ NO'}")
+    print(f"  Meets <1000ms target: {'YES' if np.percentile(lats, 95) < 1000 else 'NO'}")
+    print(f"  Meets <500ms target:  {'YES' if np.percentile(lats, 95) < 500 else 'NO'}")
 
 
 def main():
@@ -216,13 +216,13 @@ def main():
                         all_models[config["category"]] = (model_path, config)
 
                 except Exception as e:
-                    print(f"  ❌ Benchmark failed: {e}")
+                    print(f"  Benchmark failed: {e}")
 
     # Full pipeline benchmark
     if len(all_models) >= 2:
         benchmark_full_pipeline(all_models, num_iterations=args.iterations)
     else:
-        print(f"\n  ⚠️ Need at least 2 models for pipeline benchmark (found {len(all_models)})")
+        print(f"\n  Need at least 2 models for pipeline benchmark (found {len(all_models)})")
 
     # Size summary
     print("\n" + "=" * 60)
@@ -235,7 +235,7 @@ def main():
         print(f"  {f.name:<40} {size_mb:>8.2f} MB")
     print(f"  {'─' * 50}")
     print(f"  {'TOTAL':<40} {total:>8.2f} MB")
-    print(f"  Budget: 20 MB  |  {'✅ OK' if total <= 20 else '⚠️ OVER BUDGET'}")
+    print(f"  Budget: 20 MB  |  {'OK' if total <= 20 else 'OVER BUDGET'}")
 
 
 if __name__ == "__main__":
